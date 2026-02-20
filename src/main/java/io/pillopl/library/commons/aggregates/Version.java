@@ -13,6 +13,10 @@ public class Version {
         return version;
     }
 
+    public Version next() {
+        return new Version(version + 1);
+    }
+
     public static Version zero() {
         return new Version(0);
     }

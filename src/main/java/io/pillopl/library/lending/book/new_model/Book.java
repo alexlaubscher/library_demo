@@ -68,6 +68,24 @@ public class Book {
         version = version.next();
     }
 
+    public static Book reconstitute(BookId bookId, BookType bookType, BookState state, Version version) {
+        Book book = new Book(bookId, bookType, state.getCurrentBranch(), version);
+        book.state = state;
+        return book;
+    }
+
+    public static Book reconstituteOnHold(BookId bookId, BookType bookType, LibraryBranchId branch, PatronId patron, Instant holdTill, Version version) {
+        Book book = new Book(bookId, bookType, branch, version);
+        book.state = new OnHoldState(book, branch, patron, holdTill);
+        return book;
+    }
+
+    public static Book reconstituteCheckedOut(BookId bookId, BookType bookType, LibraryBranchId branch, PatronId patron, Version version) {
+        Book book = new Book(bookId, bookType, branch, version);
+        book.state = new CheckedOutState(book, branch, patron);
+        return book;
+    }
+
     // State information
     public String getCurrentState() {
         return state.getStateName();
