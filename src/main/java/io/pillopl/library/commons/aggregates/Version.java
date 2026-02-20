@@ -6,6 +6,10 @@ import lombok.Value;
 public class Version {
     int version;
 
+    public Version next() {
+        return new Version(version + 1);
+    }
+
     public static Version zero() {
         return new Version(0);
     }

@@ -55,6 +55,7 @@ class LendingDatabaseConfig extends AbstractJdbcConfiguration {
                 .setType(EmbeddedDatabaseType.H2)
                 .addScript("create_patron_db.sql")
                 .addScript("create_lending_book_db.sql")
+                .addScript("create_new_model_book_db.sql")
                 .addScript("create_sheets_db.sql")
                 .build();
     }
