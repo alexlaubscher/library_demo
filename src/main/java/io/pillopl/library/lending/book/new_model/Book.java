@@ -36,6 +36,12 @@ public class Book {
         this.state = new AvailableState(this, branch);
     }
 
+    public static Book reconstitute(BookId bookId, BookType bookType, BookState state, Version version) {
+        Book book = new Book(bookId, bookType, state.getCurrentBranch(), version);
+        book.state = state;
+        return book;
+    }
+
     // State transition methods
     public void placeOnHold(PatronId patronId, LibraryBranchId branchId, Instant holdTill) {
         if (state.canBePutOnHold(patronId)) {
